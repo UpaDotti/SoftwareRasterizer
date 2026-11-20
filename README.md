@@ -1,5 +1,10 @@
 # SoftwareRasterizer
 
+## 開発環境
+
+- エディタは VS Code を使う。
+- 拡張機能「C/C++」（発行元: Microsoft、ID: `ms-vscode.cpptools`）を入れる。入力の予測と、`Shift` + `Alt` + `F` でのコードの整形に使う。
+
 ## ビルドとテスト
 
 プロジェクトのフォルダで、次の順に実行する。
