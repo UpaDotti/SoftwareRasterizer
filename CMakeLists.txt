@@ -9,24 +9,32 @@ project(SoftwareRasterizer LANGUAGES CXX)
 # c++ の規格
 set(CMAKE_CXX_STANDARD 17)
 
+# Visual Studio の時は UTF-8 として読ませる
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
 
 
 # ===== ビルド =====
 
 # コードをライブラリにまとめる
-add_library(math_utils src/math_utils.cpp)
+add_library(math_utils src/math_utils.cpp src/vec3.cpp)
 
 # ヘッダーを簡単に見つけられるようにする
 target_include_directories(math_utils PUBLIC src)
 
 # テスト用のプログラムを作る
 add_executable(test_math_utils tests/test_math_utils.cpp)
+add_executable(test_vec3 tests/test_vec3.cpp)
 
 # ライブラリと繋ぐ
 target_link_libraries(test_math_utils PRIVATE math_utils)
+target_link_libraries(test_vec3 PRIVATE math_utils)
 
 # テストを有効にする
 enable_testing()
 
 # テスト用プログラムをテストとして登録する
 add_test(NAME test_math_utils COMMAND test_math_utils)
+add_test(NAME test_vec3 COMMAND test_vec3)
