@@ -8,28 +8,39 @@ bool isNearlyEqual(float actual, float expected)
     return std::fabs(actual - expected) <= tolerance;
 }
 
-// (1,2,3) と (4,6,7) を足すと (5,8,10) になるか確認
 int main()
 {
     Vec3 a = {1, 2, 3};
-    Vec3 b = {4, 6, 7};
+    Vec3 b = {4, 5, 6};
 
-    // 期待値は手計算: 1+4, 2+6, 3+7
-    Vec3 expected = {5, 8, 10};
+    // 期待値は手計算: 1+4, 2+5, 3+6
+    Vec3 addExpected = {5, 7, 9};
 
-    Vec3 result = add(a, b);
+    // 期待値は手計算: 1-4, 2-5, 3-6
+    Vec3 subtractExpected = {-3, -3, -3};
 
-    // 実際の値を先、期待値を後に渡して成分ごとに比べる
-    bool x = isNearlyEqual(result.x, expected.x);
-    bool y = isNearlyEqual(result.y, expected.y);
-    bool z = isNearlyEqual(result.z, expected.z);
+    // 計算
+    Vec3 addResult = add(a, b);
+    Vec3 subtractResult = subtract(a, b);
 
-    if (x && y && z)
+    // Vec3 の足し算と引き算が手計算どおりか確認
+    bool addx = isNearlyEqual(addResult.x, addExpected.x);
+    bool addy = isNearlyEqual(addResult.y, addExpected.y);
+    bool addz = isNearlyEqual(addResult.z, addExpected.z);
+    bool subtractx = isNearlyEqual(subtractResult.x, subtractExpected.x);
+    bool subtracty = isNearlyEqual(subtractResult.y, subtractExpected.y);
+    bool subtractz = isNearlyEqual(subtractResult.z, subtractExpected.z);
+
+    if (!(addx && addy && addz))
     {
-        return 0;
+        return 1;
+    }
+    else if (!(subtractx && subtracty && subtractz))
+    {
+        return 2;
     }
     else
     {
-        return 1;
+        return 0;
     }
 }

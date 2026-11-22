@@ -8,5 +8,8 @@ struct Vec3
     float z;
 };
 
-// ベクトル合成
+// ベクトルの合成
 Vec3 add(const Vec3 &left, const Vec3 &right);
+
+// ベクトルの差
+Vec3 subtract(const Vec3 &left, const Vec3 &right);
