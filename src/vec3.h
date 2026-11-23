@@ -13,3 +13,6 @@ Vec3 add(const Vec3 &left, const Vec3 &right);
 
 // ベクトルの差
 Vec3 subtract(const Vec3 &left, const Vec3 &right);
+
+// ベクトルのスカラー倍
+Vec3 scale(const Vec3 &vector, float factor);

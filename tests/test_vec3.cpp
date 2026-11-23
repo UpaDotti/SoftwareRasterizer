@@ -2,7 +2,7 @@
 #include "vec3.h"
 
 // 2つの float が許容誤差の中で等しいか確かめる
-bool isNearlyEqual(float actual, float expected)
+bool is_nearly_equal(float actual, float expected)
 {
     const float tolerance = 1e-5f;
     return std::fabs(actual - expected) <= tolerance;
@@ -13,31 +13,38 @@ int main()
     Vec3 a = {1, 2, 3};
     Vec3 b = {4, 5, 6};
 
-    // 期待値は手計算: 1+4, 2+5, 3+6
-    Vec3 addExpected = {5, 7, 9};
-
-    // 期待値は手計算: 1-4, 2-5, 3-6
-    Vec3 subtractExpected = {-3, -3, -3};
+    // 期待値は手計算
+    Vec3 add_expected = {5, 7, 9};
+    Vec3 subtract_expected = {-3, -3, -3};
+    Vec3 scale_expected = {2, 4, 6};
 
     // 計算
-    Vec3 addResult = add(a, b);
-    Vec3 subtractResult = subtract(a, b);
+    Vec3 add_result = add(a, b);
+    Vec3 subtract_result = subtract(a, b);
+    Vec3 scale_result = scale(a, 2.0f);
 
-    // Vec3 の足し算と引き算が手計算どおりか確認
-    bool addx = isNearlyEqual(addResult.x, addExpected.x);
-    bool addy = isNearlyEqual(addResult.y, addExpected.y);
-    bool addz = isNearlyEqual(addResult.z, addExpected.z);
-    bool subtractx = isNearlyEqual(subtractResult.x, subtractExpected.x);
-    bool subtracty = isNearlyEqual(subtractResult.y, subtractExpected.y);
-    bool subtractz = isNearlyEqual(subtractResult.z, subtractExpected.z);
+    // Vec3 の計算が手計算どおりか確認
+    bool add_x = is_nearly_equal(add_result.x, add_expected.x);
+    bool add_y = is_nearly_equal(add_result.y, add_expected.y);
+    bool add_z = is_nearly_equal(add_result.z, add_expected.z);
+    bool subtract_x = is_nearly_equal(subtract_result.x, subtract_expected.x);
+    bool subtract_y = is_nearly_equal(subtract_result.y, subtract_expected.y);
+    bool subtract_z = is_nearly_equal(subtract_result.z, subtract_expected.z);
+    bool scale_x = is_nearly_equal(scale_result.x, scale_expected.x);
+    bool scale_y = is_nearly_equal(scale_result.y, scale_expected.y);
+    bool scale_z = is_nearly_equal(scale_result.z, scale_expected.z);
 
-    if (!(addx && addy && addz))
+    if (!(add_x && add_y && add_z))
     {
         return 1;
     }
-    else if (!(subtractx && subtracty && subtractz))
+    else if (!(subtract_x && subtract_y && subtract_z))
     {
         return 2;
+    }
+    else if (!(scale_x && scale_y && scale_z))
+    {
+        return 3;
     }
     else
     {
