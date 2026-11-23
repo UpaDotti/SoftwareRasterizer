@@ -22,3 +22,9 @@ float dot(const Vector3 &left, const Vector3 &right);
 
 // ベクトルの外積
 Vector3 cross(const Vector3 &left, const Vector3 &right);
+
+// ベクトルの長さ
+float length(const Vector3 &vector);
+
+// ベクトルの正規化
+Vector3 normalize(const Vector3 &vector);

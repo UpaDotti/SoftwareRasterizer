@@ -12,6 +12,8 @@ int main()
 {
     Vector3 a = {1, 2, 3};
     Vector3 b = {4, 5, 6};
+    Vector3 c = {3, 4, 0};
+    Vector3 zero = {0, 0, 0};
 
     // 計算
     Vector3 add_result = add(a, b);
@@ -19,6 +21,9 @@ int main()
     Vector3 scale_result = scale(a, 2.0f);
     float dot_result = dot(a, b);
     Vector3 cross_result = cross(a, b);
+    float length_result = length(c);
+    Vector3 normalize_result = normalize(c);
+    Vector3 normalize_zero_result = normalize(zero);
 
     // 期待値は手計算
     Vector3 add_expected = {5, 7, 9};
@@ -26,6 +31,9 @@ int main()
     Vector3 scale_expected = {2, 4, 6};
     float dot_expected = 32.0f;
     Vector3 cross_expected = {-3, 6, -3};
+    float length_expected = 5.0f;
+    Vector3 normalize_expected = {0.6f, 0.8f, 0.0f};
+    Vector3 normalize_zero_expected = {0.0f, 0.0f, 0.0f};
 
     // Vector3 の計算が手計算どおりか確認
     bool add_x = is_nearly_equal(add_result.x, add_expected.x);
@@ -41,6 +49,13 @@ int main()
     bool cross_x = is_nearly_equal(cross_result.x, cross_expected.x);
     bool cross_y = is_nearly_equal(cross_result.y, cross_expected.y);
     bool cross_z = is_nearly_equal(cross_result.z, cross_expected.z);
+    bool length_matches = is_nearly_equal(length_result, length_expected);
+    bool normalize_x = is_nearly_equal(normalize_result.x, normalize_expected.x);
+    bool normalize_y = is_nearly_equal(normalize_result.y, normalize_expected.y);
+    bool normalize_z = is_nearly_equal(normalize_result.z, normalize_expected.z);
+    bool normalize_zero_x = is_nearly_equal(normalize_zero_result.x, normalize_zero_expected.x);
+    bool normalize_zero_y = is_nearly_equal(normalize_zero_result.y, normalize_zero_expected.y);
+    bool normalize_zero_z = is_nearly_equal(normalize_zero_result.z, normalize_zero_expected.z);
 
     if (!(add_x && add_y && add_z))
     {
@@ -61,6 +76,18 @@ int main()
     else if (!(cross_x && cross_y && cross_z))
     {
         return 5;
+    }
+    else if (!length_matches)
+    {
+        return 6;
+    }
+    else if (!(normalize_x && normalize_y && normalize_z))
+    {
+        return 7;
+    }
+    else if (!(normalize_zero_x && normalize_zero_y && normalize_zero_z))
+    {
+        return 8;
     }
     else
     {
