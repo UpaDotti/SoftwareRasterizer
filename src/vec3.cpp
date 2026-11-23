@@ -23,3 +23,12 @@ float dot(const Vec3 &left, const Vec3 &right)
 {
     return left.x * right.x + left.y * right.y + left.z * right.z;
 }
+
+// ベクトルの外積
+Vec3 cross(const Vec3 &left, const Vec3 &right)
+{
+    return Vec3{
+        left.y * right.z - left.z * right.y,
+        left.z * right.x - left.x * right.z,
+        left.x * right.y - left.y * right.x};
+}

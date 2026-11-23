@@ -19,3 +19,6 @@ Vec3 scale(const Vec3 &vector, float factor);
 
 // ベクトルの内積
 float dot(const Vec3 &left, const Vec3 &right);
+
+// ベクトルの外積
+Vec3 cross(const Vec3 &left, const Vec3 &right);
