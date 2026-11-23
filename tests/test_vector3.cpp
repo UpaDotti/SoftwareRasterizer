@@ -1,5 +1,5 @@
 #include <cmath>
-#include "vec3.h"
+#include "vector3.h"
 
 // 2つの float が許容誤差の中で等しいか確かめる
 bool is_nearly_equal(float actual, float expected)
@@ -10,24 +10,24 @@ bool is_nearly_equal(float actual, float expected)
 
 int main()
 {
-    Vec3 a = {1, 2, 3};
-    Vec3 b = {4, 5, 6};
+    Vector3 a = {1, 2, 3};
+    Vector3 b = {4, 5, 6};
 
     // 計算
-    Vec3 add_result = add(a, b);
-    Vec3 subtract_result = subtract(a, b);
-    Vec3 scale_result = scale(a, 2.0f);
+    Vector3 add_result = add(a, b);
+    Vector3 subtract_result = subtract(a, b);
+    Vector3 scale_result = scale(a, 2.0f);
     float dot_result = dot(a, b);
-    Vec3 cross_result = cross(a, b);
+    Vector3 cross_result = cross(a, b);
 
     // 期待値は手計算
-    Vec3 add_expected = {5, 7, 9};
-    Vec3 subtract_expected = {-3, -3, -3};
-    Vec3 scale_expected = {2, 4, 6};
+    Vector3 add_expected = {5, 7, 9};
+    Vector3 subtract_expected = {-3, -3, -3};
+    Vector3 scale_expected = {2, 4, 6};
     float dot_expected = 32.0f;
-    Vec3 cross_expected = {-3, 6, -3};
+    Vector3 cross_expected = {-3, 6, -3};
 
-    // Vec3 の計算が手計算どおりか確認
+    // Vector3 の計算が手計算どおりか確認
     bool add_x = is_nearly_equal(add_result.x, add_expected.x);
     bool add_y = is_nearly_equal(add_result.y, add_expected.y);
     bool add_z = is_nearly_equal(add_result.z, add_expected.z);
