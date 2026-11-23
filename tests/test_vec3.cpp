@@ -13,15 +13,17 @@ int main()
     Vec3 a = {1, 2, 3};
     Vec3 b = {4, 5, 6};
 
-    // 期待値は手計算
-    Vec3 add_expected = {5, 7, 9};
-    Vec3 subtract_expected = {-3, -3, -3};
-    Vec3 scale_expected = {2, 4, 6};
-
     // 計算
     Vec3 add_result = add(a, b);
     Vec3 subtract_result = subtract(a, b);
     Vec3 scale_result = scale(a, 2.0f);
+    float dot_result = dot(a, b);
+
+    // 期待値は手計算
+    Vec3 add_expected = {5, 7, 9};
+    Vec3 subtract_expected = {-3, -3, -3};
+    Vec3 scale_expected = {2, 4, 6};
+    float dot_expected = 32.0f;
 
     // Vec3 の計算が手計算どおりか確認
     bool add_x = is_nearly_equal(add_result.x, add_expected.x);
@@ -33,6 +35,7 @@ int main()
     bool scale_x = is_nearly_equal(scale_result.x, scale_expected.x);
     bool scale_y = is_nearly_equal(scale_result.y, scale_expected.y);
     bool scale_z = is_nearly_equal(scale_result.z, scale_expected.z);
+    bool dot_matches = is_nearly_equal(dot_result, dot_expected);
 
     if (!(add_x && add_y && add_z))
     {
@@ -45,6 +48,10 @@ int main()
     else if (!(scale_x && scale_y && scale_z))
     {
         return 3;
+    }
+    else if (!dot_matches)
+    {
+        return 4;
     }
     else
     {

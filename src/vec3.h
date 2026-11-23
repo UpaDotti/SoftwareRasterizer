@@ -16,3 +16,6 @@ Vec3 subtract(const Vec3 &left, const Vec3 &right);
 
 // ベクトルのスカラー倍
 Vec3 scale(const Vec3 &vector, float factor);
+
+// ベクトルの内積
+float dot(const Vec3 &left, const Vec3 &right);
