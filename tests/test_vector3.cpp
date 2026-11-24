@@ -19,7 +19,7 @@ int main()
     Vector3 normalize_result = normalize(c);
     Vector3 normalize_zero_result = normalize(zero);
 
-    // 期待値は手計算
+    // 期待値
     Vector3 add_expected = {5, 7, 9};
     Vector3 subtract_expected = {-3, -3, -3};
     Vector3 scale_expected = {2, 4, 6};
@@ -29,7 +29,7 @@ int main()
     Vector3 normalize_expected = {0.6f, 0.8f, 0.0f};
     Vector3 normalize_zero_expected = {0.0f, 0.0f, 0.0f};
 
-    // Vector3 の計算が手計算どおりか確認
+    // チェック
     bool add_x = is_nearly_equal(add_result.x, add_expected.x);
     bool add_y = is_nearly_equal(add_result.y, add_expected.y);
     bool add_z = is_nearly_equal(add_result.z, add_expected.z);
