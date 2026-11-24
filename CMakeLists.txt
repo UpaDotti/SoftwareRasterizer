@@ -19,7 +19,7 @@ endif()
 # ===== ビルド =====
 
 # コードをライブラリにまとめる
-add_library(math_utils src/math_utils.cpp src/vector3.cpp)
+add_library(math_utils src/math_utils.cpp src/vector3.cpp src/matrix4.cpp)
 
 # ヘッダーを簡単に見つけられるようにする
 target_include_directories(math_utils PUBLIC src)
@@ -27,10 +27,12 @@ target_include_directories(math_utils PUBLIC src)
 # テスト用のプログラムを作る
 add_executable(test_math_utils tests/test_math_utils.cpp)
 add_executable(test_vector3 tests/test_vector3.cpp)
+add_executable(test_matrix4 tests/test_matrix4.cpp)
 
 # ライブラリと繋ぐ
 target_link_libraries(test_math_utils PRIVATE math_utils)
 target_link_libraries(test_vector3 PRIVATE math_utils)
+target_link_libraries(test_matrix4 PRIVATE math_utils)
 
 # テストを有効にする
 enable_testing()
@@ -38,3 +40,4 @@ enable_testing()
 # テスト用プログラムをテストとして登録する
 add_test(NAME test_math_utils COMMAND test_math_utils)
 add_test(NAME test_vector3 COMMAND test_vector3)
+add_test(NAME test_matrix4 COMMAND test_matrix4)

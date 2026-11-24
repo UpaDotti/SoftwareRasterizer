@@ -1,0 +1,27 @@
+#include "matrix4.h"
+
+// 単位行列
+Matrix4 identity()
+{
+    Matrix4 result = {};
+
+    result.elements[0][0] = 1.0f;
+    result.elements[1][1] = 1.0f;
+    result.elements[2][2] = 1.0f;
+    result.elements[3][3] = 1.0f;
+
+    return result;
+}
+
+// 行列乗算
+Vector4 multiply(const Matrix4 &matrix, const Vector4 &vector)
+{
+    Vector4 result = {};
+
+    result.x = matrix.elements[0][0] * vector.x + matrix.elements[0][1] * vector.y + matrix.elements[0][2] * vector.z + matrix.elements[0][3] * vector.w;
+    result.y = matrix.elements[1][0] * vector.x + matrix.elements[1][1] * vector.y + matrix.elements[1][2] * vector.z + matrix.elements[1][3] * vector.w;
+    result.z = matrix.elements[2][0] * vector.x + matrix.elements[2][1] * vector.y + matrix.elements[2][2] * vector.z + matrix.elements[2][3] * vector.w;
+    result.w = matrix.elements[3][0] * vector.x + matrix.elements[3][1] * vector.y + matrix.elements[3][2] * vector.z + matrix.elements[3][3] * vector.w;
+
+    return result;
+}
