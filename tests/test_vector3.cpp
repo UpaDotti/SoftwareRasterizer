@@ -1,12 +1,6 @@
 #include <cmath>
 #include "vector3.h"
-
-// 2つの float が許容誤差の中で等しいか確かめる
-bool is_nearly_equal(float actual, float expected)
-{
-    const float tolerance = 1e-5f;
-    return std::fabs(actual - expected) <= tolerance;
-}
+#include "test_utils.h"
 
 int main()
 {
