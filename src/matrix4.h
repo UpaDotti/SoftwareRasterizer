@@ -16,3 +16,6 @@ Vector4 multiply(const Matrix4 &matrix, const Vector4 &vector);
 
 // 平行移動
 Matrix4 translation(const Vector3 &offset);
+
+// 拡大縮小
+Matrix4 scaling(const Vector3 &factor);

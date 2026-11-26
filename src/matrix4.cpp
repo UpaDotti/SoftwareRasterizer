@@ -37,3 +37,15 @@ Matrix4 translation(const Vector3 &offset)
 
     return result;
 }
+
+// 拡大縮小
+Matrix4 scaling(const Vector3 &factor)
+{
+    Matrix4 result = identity();
+
+    result.elements[0][0] = factor.x;
+    result.elements[1][1] = factor.y;
+    result.elements[2][2] = factor.z;
+
+    return result;
+}
