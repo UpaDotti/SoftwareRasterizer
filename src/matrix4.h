@@ -1,4 +1,5 @@
 #pragma once
+#include "vector3.h"
 #include "vector4.h"
 
 // 4 x 4 の行列
@@ -12,3 +13,6 @@ Matrix4 identity();
 
 // 行列乗算
 Vector4 multiply(const Matrix4 &matrix, const Vector4 &vector);
+
+// 平行移動
+Matrix4 translation(const Vector3 &offset);

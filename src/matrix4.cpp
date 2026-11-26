@@ -25,3 +25,15 @@ Vector4 multiply(const Matrix4 &matrix, const Vector4 &vector)
 
     return result;
 }
+
+// 平行移動
+Matrix4 translation(const Vector3 &offset)
+{
+    Matrix4 result = identity();
+
+    result.elements[0][3] = offset.x;
+    result.elements[1][3] = offset.y;
+    result.elements[2][3] = offset.z;
+
+    return result;
+}
