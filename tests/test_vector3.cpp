@@ -30,56 +30,35 @@ int main()
     Vector3 normalize_zero_expected = {0.0f, 0.0f, 0.0f};
 
     // チェック
-    bool add_x = is_nearly_equal(add_result.x, add_expected.x);
-    bool add_y = is_nearly_equal(add_result.y, add_expected.y);
-    bool add_z = is_nearly_equal(add_result.z, add_expected.z);
-    bool subtract_x = is_nearly_equal(subtract_result.x, subtract_expected.x);
-    bool subtract_y = is_nearly_equal(subtract_result.y, subtract_expected.y);
-    bool subtract_z = is_nearly_equal(subtract_result.z, subtract_expected.z);
-    bool scale_x = is_nearly_equal(scale_result.x, scale_expected.x);
-    bool scale_y = is_nearly_equal(scale_result.y, scale_expected.y);
-    bool scale_z = is_nearly_equal(scale_result.z, scale_expected.z);
-    bool dot_matches = is_nearly_equal(dot_result, dot_expected);
-    bool cross_x = is_nearly_equal(cross_result.x, cross_expected.x);
-    bool cross_y = is_nearly_equal(cross_result.y, cross_expected.y);
-    bool cross_z = is_nearly_equal(cross_result.z, cross_expected.z);
-    bool length_matches = is_nearly_equal(length_result, length_expected);
-    bool normalize_x = is_nearly_equal(normalize_result.x, normalize_expected.x);
-    bool normalize_y = is_nearly_equal(normalize_result.y, normalize_expected.y);
-    bool normalize_z = is_nearly_equal(normalize_result.z, normalize_expected.z);
-    bool normalize_zero_x = is_nearly_equal(normalize_zero_result.x, normalize_zero_expected.x);
-    bool normalize_zero_y = is_nearly_equal(normalize_zero_result.y, normalize_zero_expected.y);
-    bool normalize_zero_z = is_nearly_equal(normalize_zero_result.z, normalize_zero_expected.z);
-
-    if (!(add_x && add_y && add_z))
+    if (!is_nearly_equal(add_result, add_expected))
     {
         return 1;
     }
-    else if (!(subtract_x && subtract_y && subtract_z))
+    else if (!is_nearly_equal(subtract_result, subtract_expected))
     {
         return 2;
     }
-    else if (!(scale_x && scale_y && scale_z))
+    else if (!is_nearly_equal(scale_result, scale_expected))
     {
         return 3;
     }
-    else if (!dot_matches)
+    else if (!is_nearly_equal(dot_result, dot_expected))
     {
         return 4;
     }
-    else if (!(cross_x && cross_y && cross_z))
+    else if (!is_nearly_equal(cross_result, cross_expected))
     {
         return 5;
     }
-    else if (!length_matches)
+    else if (!is_nearly_equal(length_result, length_expected))
     {
         return 6;
     }
-    else if (!(normalize_x && normalize_y && normalize_z))
+    else if (!is_nearly_equal(normalize_result, normalize_expected))
     {
         return 7;
     }
-    else if (!(normalize_zero_x && normalize_zero_y && normalize_zero_z))
+    else if (!is_nearly_equal(normalize_zero_result, normalize_zero_expected))
     {
         return 8;
     }

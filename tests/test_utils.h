@@ -1,9 +1,21 @@
 #pragma once
 #include <cmath>
+#include "vector3.h"
+#include "vector4.h"
 
-// 2つの float が許容誤差の中で等しいか確かめる
+// 許容誤差の中で等しいか確かめる
 inline bool is_nearly_equal(float actual, float expected)
 {
     const float tolerance = 1e-5f;
     return std::fabs(actual - expected) <= tolerance;
+}
+
+inline bool is_nearly_equal(const Vector3 &actual, const Vector3 &expected)
+{
+    return is_nearly_equal(actual.x, expected.x) && is_nearly_equal(actual.y, expected.y) && is_nearly_equal(actual.z, expected.z);
+}
+
+inline bool is_nearly_equal(const Vector4 &actual, const Vector4 &expected)
+{
+    return is_nearly_equal(actual.x, expected.x) && is_nearly_equal(actual.y, expected.y) && is_nearly_equal(actual.z, expected.z) && is_nearly_equal(actual.w, expected.w);
 }
