@@ -15,3 +15,14 @@ Quaternion axis_angle(const Vector3 &axis, float angle)
 
     return Quaternion{x, y, z, w};
 }
+
+// クォータニオンの積
+Quaternion multiply(const Quaternion &left, const Quaternion &right)
+{
+    float x = left.w * right.x + left.x * right.w + left.y * right.z - left.z * right.y;
+    float y = left.w * right.y + left.y * right.w + left.z * right.x - left.x * right.z;
+    float z = left.w * right.z + left.z * right.w + left.x * right.y - left.y * right.x;
+    float w = left.w * right.w - left.x * right.x - left.y * right.y - left.z * right.z;
+
+    return Quaternion{x, y, z, w};
+}
