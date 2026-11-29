@@ -43,3 +43,29 @@ Vector3 rotate(const Quaternion &rotation, const Vector3 &vector)
     Quaternion rotated_quaternion = multiply(half_result, inverse_rotation);
     return Vector3{rotated_quaternion.x, rotated_quaternion.y, rotated_quaternion.z};
 }
+
+// 回転の行列へ変換
+Matrix4 to_matrix(const Quaternion &rotation)
+{
+    Matrix4 result = identity();
+
+    // x軸
+    Vector3 x_axis = rotate(rotation, Vector3{1, 0, 0});
+    result.elements[0][0] = x_axis.x;
+    result.elements[1][0] = x_axis.y;
+    result.elements[2][0] = x_axis.z;
+
+    // y軸
+    Vector3 y_axis = rotate(rotation, Vector3{0, 1, 0});
+    result.elements[0][1] = y_axis.x;
+    result.elements[1][1] = y_axis.y;
+    result.elements[2][1] = y_axis.z;
+
+    // z軸
+    Vector3 z_axis = rotate(rotation, Vector3{0, 0, 1});
+    result.elements[0][2] = z_axis.x;
+    result.elements[1][2] = z_axis.y;
+    result.elements[2][2] = z_axis.z;
+
+    return result;
+}

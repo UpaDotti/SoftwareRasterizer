@@ -1,5 +1,6 @@
 #pragma once
 #include "vector3.h"
+#include "matrix4.h"
 
 // クォータニオン
 struct Quaternion
@@ -21,3 +22,6 @@ Quaternion conjugate(const Quaternion &rotation);
 
 // ベクトルを回す
 Vector3 rotate(const Quaternion &rotation, const Vector3 &vector);
+
+// 回転の行列へ変換
+Matrix4 to_matrix(const Quaternion &rotation);
