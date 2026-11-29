@@ -1,4 +1,3 @@
-#include <cmath>
 #include "vector3.h"
 #include "test_utils.h"
 

@@ -1,5 +1,4 @@
 #include <cmath>
-#include "vector3.h"
 #include "quaternion.h"
 
 // 軸と角度（ラジアン）から作る

@@ -1,4 +1,6 @@
 #include "matrix4.h"
+#include "vector3.h"
+#include "vector4.h"
 #include "test_utils.h"
 
 int main()
