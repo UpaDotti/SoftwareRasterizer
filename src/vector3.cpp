@@ -13,6 +13,12 @@ Vector3 subtract(const Vector3 &left, const Vector3 &right)
     return Vector3{left.x - right.x, left.y - right.y, left.z - right.z};
 }
 
+// ベクトルの差（a-b）
+Vector3 operator-(const Vector3 &left, const Vector3 &right)
+{
+    return subtract(left, right);
+}
+
 // ベクトルのスカラー倍
 Vector3 scale(const Vector3 &vector, float factor)
 {

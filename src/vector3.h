@@ -14,6 +14,9 @@ Vector3 add(const Vector3 &left, const Vector3 &right);
 // ベクトルの差
 Vector3 subtract(const Vector3 &left, const Vector3 &right);
 
+// ベクトルの差（a-b）
+Vector3 operator-(const Vector3 &left, const Vector3 &right);
+
 // ベクトルのスカラー倍
 Vector3 scale(const Vector3 &vector, float factor);
 

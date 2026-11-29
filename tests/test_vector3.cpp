@@ -17,6 +17,7 @@ int main()
     float length_result = length(c);
     Vector3 normalize_result = normalize(c);
     Vector3 normalize_zero_result = normalize(zero);
+    Vector3 operator_minus_result = a - b;
 
     // 期待値
     Vector3 add_expected = {5, 7, 9};
@@ -27,6 +28,8 @@ int main()
     float length_expected = 5.0f;
     Vector3 normalize_expected = {0.6f, 0.8f, 0.0f};
     Vector3 normalize_zero_expected = {0.0f, 0.0f, 0.0f};
+    // 手計算: (1, 2, 3) - (4, 5, 6)
+    Vector3 operator_minus_expected = {-3, -3, -3};
 
     // チェック
     if (!is_nearly_equal(add_result, add_expected))
@@ -60,6 +63,10 @@ int main()
     else if (!is_nearly_equal(normalize_zero_result, normalize_zero_expected))
     {
         return 8;
+    }
+    else if (!is_nearly_equal(operator_minus_result, operator_minus_expected))
+    {
+        return 9;
     }
     else
     {
