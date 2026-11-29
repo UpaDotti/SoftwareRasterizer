@@ -15,3 +15,9 @@ Quaternion axis_angle(const Vector3 &axis, float angle);
 
 // クォータニオンの積
 Quaternion multiply(const Quaternion &left, const Quaternion &right);
+
+// 逆向きの回転
+Quaternion conjugate(const Quaternion &rotation);
+
+// ベクトルを回す
+Vector3 rotate(const Quaternion &rotation, const Vector3 &vector);

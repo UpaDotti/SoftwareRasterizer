@@ -26,3 +26,20 @@ Quaternion multiply(const Quaternion &left, const Quaternion &right)
 
     return Quaternion{x, y, z, w};
 }
+
+// 逆向きの回転
+Quaternion conjugate(const Quaternion &rotation)
+{
+    return Quaternion{-rotation.x, -rotation.y, -rotation.z, rotation.w};
+}
+
+// ベクトルを回す
+Vector3 rotate(const Quaternion &rotation, const Vector3 &vector)
+{
+    Quaternion vector_quaternion = Quaternion{vector.x, vector.y, vector.z, 0};
+    Quaternion inverse_rotation = conjugate(rotation);
+
+    Quaternion half_result = multiply(rotation, vector_quaternion);
+    Quaternion rotated_quaternion = multiply(half_result, inverse_rotation);
+    return Vector3{rotated_quaternion.x, rotated_quaternion.y, rotated_quaternion.z};
+}
