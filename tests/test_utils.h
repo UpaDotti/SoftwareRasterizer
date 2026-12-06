@@ -2,6 +2,7 @@
 #include <cmath>
 #include "vector3.h"
 #include "vector4.h"
+#include "matrix4.h"
 #include "quaternion.h"
 
 // 許容誤差の中で等しいか確かめる
@@ -24,4 +25,19 @@ inline bool is_nearly_equal(const Vector4 &actual, const Vector4 &expected)
 inline bool is_nearly_equal(const Quaternion &actual, const Quaternion &expected)
 {
     return is_nearly_equal(actual.x, expected.x) && is_nearly_equal(actual.y, expected.y) && is_nearly_equal(actual.z, expected.z) && is_nearly_equal(actual.w, expected.w);
+}
+
+inline bool is_nearly_equal(const Matrix4 &actual, const Matrix4 &expected)
+{
+    for (int row = 0; row < 4; row++)
+    {
+        for (int column = 0; column < 4; column++)
+        {
+            if (!is_nearly_equal(actual.elements[row][column], expected.elements[row][column]))
+            {
+                return false;
+            }
+        }
+    }
+    return true;
 }
