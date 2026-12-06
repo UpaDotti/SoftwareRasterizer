@@ -1,3 +1,4 @@
+#include <cmath>
 #include "camera.h"
 #include "vector3.h"
 #include "matrix4.h"
@@ -24,6 +25,28 @@ Matrix4 look_at(const Vector3 &eye, const Vector3 &target, const Vector3 &up)
     result.elements[2][1] = forward.y;
     result.elements[2][2] = forward.z;
     result.elements[2][3] = -dot(forward, eye);
+
+    return result;
+}
+
+// 透視投影の行列を作る
+Matrix4 perspective(float fov, float aspect, float near, float far)
+{
+    Matrix4 result = {};
+
+    // 視野の上の端を 1 にする倍率を求める
+    float f = 1.0f / std::tan(fov / 2.0f);
+
+    // x と y を画面に合わせて拡大・縮小する
+    result.elements[0][0] = f / aspect;
+    result.elements[1][1] = f;
+
+    // z を、near で -1、far で 1 になるようにそろえる
+    result.elements[2][2] = (far + near) / (far - near);
+    result.elements[2][3] = -2.0f * far * near / (far - near);
+
+    // z を w に入れる（あとで w で割るため）
+    result.elements[3][2] = 1.0f;
 
     return result;
 }
