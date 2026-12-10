@@ -27,3 +27,21 @@ cmake --build build
 # テスト: 登録したテストを動かし、成功か失敗かを表示する
 ctest --test-dir build -C Debug
 ```
+
+## 実行方法
+
+ビルドした後、プロジェクトのフォルダで次を実行する。
+
+```powershell
+# 実行: 3D の三角形を描き、実行したフォルダに triangle.ppm を保存する
+.\build\Debug\rasterizer.exe
+
+# 変換: README に載せるため、PPM を PNG に変える（Python と Pillow を使う）
+python -c "from PIL import Image; Image.open('triangle.ppm').save('docs/images/triangle.png')"
+```
+
+## 出力画像
+
+z = -3 のカメラから、原点にある 3D の三角形を透視投影し、赤で塗りつぶした結果（200×200、PNG に変換して掲載）。
+
+![投影した三角形](docs/images/triangle.png)
