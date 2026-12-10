@@ -19,7 +19,7 @@ endif()
 # ===== ビルド =====
 
 # コードをライブラリにまとめる
-add_library(math_utils src/math_utils.cpp src/vector3.cpp src/matrix4.cpp src/quaternion.cpp src/camera.cpp src/image.cpp src/ppm.cpp)
+add_library(math_utils src/math_utils.cpp src/vector3.cpp src/matrix4.cpp src/quaternion.cpp src/camera.cpp src/image.cpp src/ppm.cpp src/rasterizer.cpp)
 
 # ヘッダーを簡単に見つけられるようにする
 target_include_directories(math_utils PUBLIC src)
@@ -32,6 +32,7 @@ add_executable(test_quaternion tests/test_quaternion.cpp)
 add_executable(test_camera tests/test_camera.cpp)
 add_executable(test_image tests/test_image.cpp)
 add_executable(test_ppm tests/test_ppm.cpp)
+add_executable(test_rasterizer tests/test_rasterizer.cpp)
 
 # ライブラリと繋ぐ
 target_link_libraries(test_math_utils PRIVATE math_utils)
@@ -41,6 +42,7 @@ target_link_libraries(test_quaternion PRIVATE math_utils)
 target_link_libraries(test_camera PRIVATE math_utils)
 target_link_libraries(test_image PRIVATE math_utils)
 target_link_libraries(test_ppm PRIVATE math_utils)
+target_link_libraries(test_rasterizer PRIVATE math_utils)
 
 # テストを有効にする
 enable_testing()
@@ -53,3 +55,4 @@ add_test(NAME test_quaternion COMMAND test_quaternion)
 add_test(NAME test_camera COMMAND test_camera)
 add_test(NAME test_image COMMAND test_image)
 add_test(NAME test_ppm COMMAND test_ppm)
+add_test(NAME test_rasterizer COMMAND test_rasterizer)
