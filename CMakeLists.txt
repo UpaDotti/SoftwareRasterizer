@@ -24,6 +24,10 @@ add_library(math_utils src/math_utils.cpp src/vector3.cpp src/matrix4.cpp src/qu
 # ヘッダーを簡単に見つけられるようにする
 target_include_directories(math_utils PUBLIC src)
 
+# 三角形を描いて PPM に保存するプログラムを作る
+add_executable(rasterizer src/main.cpp)
+target_link_libraries(rasterizer PRIVATE math_utils)
+
 # テスト用のプログラムを作る
 add_executable(test_math_utils tests/test_math_utils.cpp)
 add_executable(test_vector3 tests/test_vector3.cpp)
