@@ -1,4 +1,4 @@
-# SoftwareRasterizer
+# TinySimulator
 
 ## 開発環境
 

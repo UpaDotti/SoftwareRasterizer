@@ -4,7 +4,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 # プロジェクト名と使用する言語
-project(SoftwareRasterizer LANGUAGES CXX)
+project(TinySimulator LANGUAGES CXX)
 
 # c++ の規格
 set(CMAKE_CXX_STANDARD 17)
